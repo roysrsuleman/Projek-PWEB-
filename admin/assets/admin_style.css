@@ -1,0 +1,70 @@
+/*
+ * File: admin/assets/admin_style.css
+ * Tema CSS Profesional untuk Dashboard Admin
+ */
+
+/* 1. Impor Font (sama dengan frontend) */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+
+/* 2. Definisikan Warna */
+:root {
+  --admin-primary: #0077b6; /* Biru Primer (dari frontend) */
+  --admin-bg: #f4f7f6; /* Latar belakang abu-abu sangat muda */
+  --admin-card-bg: #ffffff; /* Kartu/Konten Putih Bersih */
+  --admin-border: #e0e0e0; /* Garis border tipis */
+  --admin-text: #343a40;
+}
+
+/* 3. Pengaturan Global */
+body {
+  font-family: "Lato", sans-serif;
+  background-color: var(--admin-bg); /* Latar belakang abu-abu */
+  color: var(--admin-text);
+}
+
+/* 4. Navbar Kustom */
+.navbar-admin {
+  background-color: var(--admin-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 5. Konten Utama */
+.main-content {
+  padding-top: 24px; /* Jarak dari navbar */
+}
+
+/* 6. Kartu (Card) Kustom */
+.card {
+  border: none;
+  border-radius: 0.5rem; /* Sudut lebih lembut */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07); /* Bayangan lembut */
+  background-color: var(--admin-card-bg);
+}
+
+.card-header {
+  background-color: transparent;
+  border-bottom: 2px solid var(--admin-bg);
+  font-weight: 700;
+}
+
+/* 7. Tabel Kustom */
+.table thead {
+  background-color: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+.table-hover tbody tr:hover {
+  background-color: #fdfdfd;
+  transform: scale(1.01);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 8. Tombol (Buttons) */
+.btn-primary {
+  background-color: var(--admin-primary);
+  border-color: var(--admin-primary);
+}
+.btn-primary:hover {
+  background-color: #005a8d;
+  border-color: #005a8d;
+}

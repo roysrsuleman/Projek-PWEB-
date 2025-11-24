@@ -1,0 +1,160 @@
+.card-img-top {
+  width: 100%;
+  height: 200px;
+  object-fit: cover; /* Membuat gambar proporsional */
+}
+/*
+ * File: assets/css/style.css
+ * CSS Kustom untuk Website Pariwisata
+ */
+
+/* 1. Impor Font Profesional (Lato) dari Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap");
+
+/* 2. Definisikan Palet Warna Kustom di :root */
+:root {
+  --bs-primary: #0077b6; /* Biru Bahari (Mengganti biru Bootstrap) */
+  --bs-accent: #ff6b35; /* Oranye Matahari Terbenam */
+  --bs-dark-text: #343a40; /* Abu-abu Gelap untuk Teks */
+  --bs-light-bg: #f9f9f9; /* Putih Gading */
+  --bs-white: #ffffff;
+}
+
+/* 3. Pengaturan Global (Body & Tipografi) */
+body {
+  font-family: "Lato", sans-serif;
+  background-color: var(--bs-white);
+  color: var(--bs-dark-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700; /* Membuat judul lebih tegas */
+  color: var(--bs-primary); /* Judul menggunakan warna primer */
+}
+
+/* 4. Meng-override (Menimpa) Class Bootstrap */
+
+/* === Navbar Publik (bg-primary) === */
+.navbar.bg-primary {
+  background-color: var(--bs-primary) !important;
+}
+
+/* === Tombol (Buttons) === */
+.btn-primary {
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-primary:hover {
+  background-color: #005a8d; /* Biru yang sedikit lebih gelap */
+  border-color: #005a8d;
+}
+
+.btn-outline-primary {
+  color: var(--bs-primary);
+  border-color: var(--bs-primary);
+}
+
+.btn-outline-primary:hover {
+  background-color: var(--bs-primary);
+  color: var(--bs-white);
+}
+
+/* Tombol Aksen (Warna Oranye) */
+.btn-accent {
+  background-color: var(--bs-accent);
+  border-color: var(--bs-accent);
+  color: var(--bs-white);
+}
+.btn-accent:hover {
+  background-color: #e65c2f; /* Oranye lebih gelap */
+  border-color: #e65c2f;
+  color: var(--bs-white);
+}
+
+/* === Kartu (Cards) === */
+.card {
+  border: none; /* Menghapus border default */
+  border-radius: 0.5rem; /* Sudut lebih melengkung */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Bayangan profesional */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px); /* Efek "mengangkat" saat di-hover */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* === Latar Belakang (bg-light) === */
+.bg-light {
+  background-color: var(--bs-light-bg) !important;
+}
+
+/* === Badge (Tag Kategori) === */
+.badge.bg-primary {
+  background-color: var(--bs-primary) !important;
+  font-size: 0.9rem;
+  padding: 0.5em 0.75em;
+}
+
+/* === Tautan (Links) === */
+a {
+  color: var(--bs-primary);
+  text-decoration: none;
+}
+a:hover {
+  color: #005a8d;
+  text-decoration: underline;
+}
+
+/* 5. KODE BARU UNTUK HERO SECTION (VERSI BERSIH) */
+
+.hero-section {
+  position: relative;
+  padding: 10rem 0;
+  color: white;
+
+  /* Path (Jalur) Gambar: */
+  background-image: url("../uploads/hero-background.jpg");
+  background-size: cover;
+  background-position: center center;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* 40% hitam transparan */
+  z-index: 1;
+}
+
+.hero-section .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Perbaikan untuk tombol oranye */
+.btn-accent {
+  background-color: var(--bs-accent) !important;
+  border-color: var(--bs-accent) !important;
+  color: white !important;
+  font-weight: bold;
+}
+.btn-accent:hover {
+  background-color: #e65c2f !important;
+  border-color: #e65c2f !important;
+}
