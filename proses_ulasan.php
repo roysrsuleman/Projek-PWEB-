@@ -1,4 +1,6 @@
 <?php
+session_start(); // Start session to access user name
+
 // 1. KONEKSI DATABASE
 include 'admin/koneksi.php';
 
@@ -7,13 +9,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // 3. Ambil semua data dari form (dan amankan)
     $id_wisata = mysqli_real_escape_string($koneksi, $_POST['id_wisata']);
-    $nama = mysqli_real_escape_string($koneksi, $_POST['nama_pengunjung']);
+
+    // Ambil nama dari session untuk keamanan (agar tidak bisa dimanipulasi via inspect element)
+    $nama = isset($_SESSION['nama_pengguna']) ? mysqli_real_escape_string($koneksi, $_SESSION['nama_pengguna']) : 'Pengunjung';
+
     $rating = mysqli_real_escape_string($koneksi, $_POST['rating']);
-    $isi_ulasan = mysqli_real_escape_string($koneksi, $_POST['isi_ulasan']);
+
+    // Sesuaikan dengan name="komentar" di form detail_wisata.php
+    $isi_ulasan = mysqli_real_escape_string($koneksi, $_POST['komentar']);
 
     // 4. Validasi data
     if (empty($id_wisata) || empty($nama) || empty($rating) || empty($isi_ulasan)) {
-        die("Error: Semua field wajib diisi.");
+        die("Error: Semua field wajib diisi (Pastikan Anda sudah login).");
     }
 
     // 5. Buat Query SQL untuk INSERT

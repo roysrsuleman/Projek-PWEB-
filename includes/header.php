@@ -1,45 +1,54 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <title>Sistem Informasi Pariwisata</title>
-    
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    
-    <link rel="stylesheet" href="/pariwisata/assets/css/style.css">
-    <link rel="stylesheet" href="http://localhost/pariwisata/assets/css/style.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-</head>
+<?php
+if (session_status() == PHP_SESSION_NONE) {
+    session_start();
+}
+$currentPage = basename($_SERVER['PHP_SELF']);
+?>
+<?php include 'header_meta.php'; ?>
+
 <body>
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm sticky-top">
+    <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
-            <a class="navbar-brand fw-bold" href="index.php">
-                <i class="bi bi-geo-alt-fill me-2"></i>Pariwisata Daerah
+            <a class="navbar-brand" href="index.php">
+                PARIWISATA
             </a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavPublic">
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
                 <span class="navbar-toggler-icon"></span>
             </button>
-            <div class="collapse navbar-collapse" id="navbarNavPublic">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.php">Beranda</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="daftar_wisata.php">Daftar Wisata</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="admin/login.php" target="_blank">
-                            <i class="bi bi-box-arrow-in-right"></i>
-                        </a>
-                    </li>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link <?php echo ($currentPage == 'index.php') ? 'active' : ''; ?>" href="index.php">Home</a></li>
+                    <li class="nav-item"><a class="nav-link <?php echo ($currentPage == 'daftar_wisata.php' || $currentPage == 'detail_wisata.php') ? 'active' : ''; ?>" href="daftar_wisata.php">Destinations</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
                 </ul>
+
+                <div class="d-flex align-items-center">
+                    <?php if (isset($_SESSION['status_login']) && $_SESSION['status_login'] == true): ?>
+
+                        <div class="dropdown">
+                            <a class="text-dark fw-bold text-decoration-none dropdown-toggle" href="#" role="button"
+                                data-bs-toggle="dropdown">
+                                <?php echo htmlspecialchars($_SESSION['nama_pengguna']); ?>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end border shadow-sm mt-3 p-2" style="font-size:0.9rem;">
+                                <?php if ($_SESSION['role'] == 'admin'): ?>
+                                    <li><a class="dropdown-item rounded" href="admin/index.php">Dashboard</a></li>
+                                <?php endif; ?>
+                                <li><a class="dropdown-item rounded text-danger" href="admin/logout.php">Logout</a></li>
+                            </ul>
+                        </div>
+
+                    <?php else: ?>
+                        <a class="btn-minimal" href="login.php">Log In</a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
     </nav>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+
+    <!-- Spacer for fixed navbar -->
+    <div style="height: 70px;"></div>

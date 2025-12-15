@@ -129,6 +129,19 @@ INSERT INTO `ulasan` (`id_ulasan`, `id_wisata`, `nama_pengunjung`, `rating`, `is
 (12, 5, 'dd', 4, 'd', '2025-11-15 05:52:46'),
 (13, 5, 'dssd', 2, 'dss', '2025-11-15 05:52:53');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `pengguna`
+--
+
+CREATE TABLE `pengguna` (
+  `id_pengguna` int(11) NOT NULL,
+  `nama_lengkap` varchar(100) NOT NULL,
+  `email` varchar(100) NOT NULL,
+  `password` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 --
 -- Indexes for dumped tables
 --
@@ -167,6 +180,13 @@ ALTER TABLE `ulasan`
   ADD KEY `id_wisata` (`id_wisata`);
 
 --
+-- Indexes for table `pengguna`
+--
+ALTER TABLE `pengguna`
+  ADD PRIMARY KEY (`id_pengguna`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -199,6 +219,12 @@ ALTER TABLE `tempat_wisata`
 --
 ALTER TABLE `ulasan`
   MODIFY `id_ulasan` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+
+--
+-- AUTO_INCREMENT for table `pengguna`
+--
+ALTER TABLE `pengguna`
+  MODIFY `id_pengguna` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- Constraints for dumped tables

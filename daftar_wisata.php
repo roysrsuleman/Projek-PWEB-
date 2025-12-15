@@ -24,11 +24,8 @@ if (!empty($filter_kategori)) {
     $where_conditions[] = "tw.id_kategori = '$filter_kategori'";
 }
 
-// Jika ada filter search
-if (!empty($filter_search)) {
-    // Cari di nama wisata ATAU deskripsi
-    $where_conditions[] = "(tw.nama_wisata LIKE '%$filter_search%' OR tw.deskripsi_lengkap LIKE '%$filter_search%')";
-}
+// Jika ada filter search (client-side handling, but keep variable for input value)
+// The SQL search condition is removed to allow client-side filtering on the full dataset
 
 // Gabungkan semua kondisi WHERE
 if (count($where_conditions) > 0) {
@@ -47,101 +44,157 @@ $page_title = "Daftar Semua Wisata"; // Set judul halaman
 include 'includes/header.php';
 ?>
 
-    <div class="container-fluid bg-light py-4">
-        <div class="container">
-            <h2 class="h3 fw-bold mb-3">Temukan Destinasi Anda</h2>
-            <form action="daftar_wisata.php" method="GET" class="row g-3 align-items-end">
-                
-                <div class="col-md-5">
-                    <label for="kategori" class="form-label">Filter Berdasarkan Kategori:</label>
-                    <select class="form-select" id="kategori" name="kategori">
-                        <option value="">-- Semua Kategori --</option>
+<!-- Header & Filter Section -->
+<div class="container-fluid bg-light py-4">
+    <div class="container">
+        <div class="row align-items-end mb-4">
+            <div class="col-lg-6">
+                <h2 class="display-6 fw-bold mb-2 text-dark">Temukan <span class="text-success">Destinasi</span></h2>
+                <p class="text-muted lead mb-0 fs-6">Jelajahi surga tersembunyi di nusantara.</p>
+            </div>
+        </div>
+
+        <!-- Modern Filter Bar -->
+        <div class="bg-white p-3 rounded-4 shadow-sm border">
+            <form action="daftar_wisata.php" method="GET" class="row g-3" id="filterForm">
+
+                <div class="col-lg-6">
+                    <label for="kategori" class="form-label small fw-bold text-uppercase text-muted ls-1"
+                        style="font-size: 0.75rem;">Kategori Wisata</label>
+                    <select class="form-select border-0 bg-light" id="kategori" name="kategori"
+                        onchange="document.getElementById('filterForm').submit()">
+                        <option value="">Semua Kategori</option>
                         <?php
                         if ($query_kategori && mysqli_num_rows($query_kategori) > 0) {
-                            mysqli_data_seek($query_kategori, 0); // Reset pointer
+                            mysqli_data_seek($query_kategori, 0);
                             while ($data_kat = mysqli_fetch_assoc($query_kategori)) {
-                                // Cek apakah kategori ini sedang dipilih
                                 $selected = ($filter_kategori == $data_kat['id_kategori']) ? 'selected' : '';
-                                echo '<option value="' . $data_kat['id_kategori'] . '" ' . $selected . '>' 
-                                     . htmlspecialchars($data_kat['nama_kategori']) 
-                                     . '</option>';
+                                echo '<option value="' . $data_kat['id_kategori'] . '" ' . $selected . '>'
+                                    . htmlspecialchars($data_kat['nama_kategori'])
+                                    . '</option>';
                             }
                         }
                         ?>
                     </select>
                 </div>
-                
-                <div class="col-md-5">
-                    <label for="search" class="form-label">Cari Berdasarkan Nama / Deskripsi:</label>
-                    <input type="text" class="form-control" id="search" name="search" 
-                           placeholder="Contoh: Pantai..." 
-                           value="<?php echo htmlspecialchars($filter_search); ?>">
+
+                <div class="col-lg-6">
+                    <label for="search" class="form-label small fw-bold text-uppercase text-muted ls-1"
+                        style="font-size: 0.75rem;">Cari Nama Destinasi</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-0 ps-3"><i
+                                class="bi bi-search text-muted"></i></span>
+                        <input type="text" class="form-control border-0 bg-light" id="search" name="search"
+                            placeholder="Cari nama tempat, lokasi..."
+                            value="<?php echo htmlspecialchars($filter_search); ?>">
+                    </div>
                 </div>
-                
-                <div class="col-md-2">
-                    <button type="submit" class="btn btn-primary w-100">
-                        <i class="bi bi-search"></i> Terapkan
-                    </button>
-                </div>
+
             </form>
         </div>
     </div>
+</div>
 
-    <div class="container mt-5">
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const searchInput = document.getElementById('search');
+         
+        // Fungsi untuk melakukan filter
+        function performFilter() {
+            const filterValue = searchInput.value.toLowerCase();
+            const items = document.querySelectorAll('.dest-item');           let visibleCount = 0;
+            
+            items.forEach(item => {
+                const title = item.querySelector('.dest-title').textContent.toLowerCase();
+                if (title.includes(filterValue)) {
+                    item.style.display = '';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Tampilkan pesan jika tidak ada hasil
+            const noDataMsg = document.getElementById('no-data-message');
+            if(visibleCount === 0 && items.length > 0) {
+                if(!noDataMsg) {
+                    const msgDiv = document.createElement('div');
+                    msgDiv.id = 'no-data-message';
+                    msgDiv.className = 'col-12 text-center py-5';
+                    msgDiv.innerHTML = '<div class="alert alert-warning">Tidak ditemukan destinasi dengan nama tersebut.</div>';
+                    document.getElementById('destinations-row').appendChild(msgDiv);
+                } else {
+                    noDataMsg.style.display = 'block';
+                }
+            } else if (noDataMsg) {
+                noDataMsg.style.display = 'none';
+            }
+        }
+
+        // Event Listener untuk input (Instant)
+        searchInput.addEventListener('input', performFilter);
         
-        <div class="row g-4">
-            <?php
-            // Cek jika ada data wisata
-            if ($query_wisata && mysqli_num_rows($query_wisata) > 0) {
-                
-                // 4. Loop data wisata
-                while ($data = mysqli_fetch_assoc($query_wisata)) {
-            ?>
-                    <div class="col-md-6 col-lg-4">
-                        <div class="card h-100 shadow-sm border-0">
-                            <?php 
-                            $foto_path = 'assets/uploads/' . htmlspecialchars($data['foto_utama']);
-                            if (empty($data['foto_utama']) || !file_exists($foto_path)) {
-                                // Jika foto tidak ada, gunakan placeholder
-                                $foto_path = 'https://via.placeholder.com/400x200.png?text=Foto+Tidak+Tersedia';
-                            }
-                            ?>
-                            
-                            <img src="<?php echo $foto_path; ?>" 
-                                 class="card-img-top" 
-                                 alt="<?php echo htmlspecialchars($data['nama_wisata']); ?>">
-                            
-                            <div class="card-body">
-                                <span class="badge bg-primary mb-2">
-                                    <?php echo htmlspecialchars($data['nama_kategori']); ?>
-                                </span>
-                                
-                                <h5 class="card-title fw-bold">
-                                    <?php echo htmlspecialchars($data['nama_wisata']); ?>
-                                </h5>
-                                
-                                <p class="card-text text-muted">
-                                    <?php 
-                                    // Potong deskripsi agar tidak terlalu panjang
-                                    $deskripsi_singkat = substr(strip_tags($data['deskripsi_lengkap']), 0, 100);
-                                    echo htmlspecialchars($deskripsi_singkat) . '...'; 
-                                    ?>
-                                </p>
+        // Jalankan filter saat halaman dimuat (jika ada value dari URL/repopulate)
+        if (searchInput.value) {
+            performFilter();
+        }
+    });
+</script>
+
+<!-- Destinations Grid -->
+<div class="container py-5">
+
+    <div class="row g-4" id="destinations-row">
+        <?php
+        // Cek jika ada data wisata
+        if ($query_wisata && mysqli_num_rows($query_wisata) > 0) {
+
+            // 4. Loop data wisata
+            while ($data = mysqli_fetch_assoc($query_wisata)) {
+                $foto_path = 'assets/uploads/' . htmlspecialchars($data['foto_utama']);
+                if (empty($data['foto_utama']) || !file_exists($foto_path)) {
+                    $foto_path = 'https://via.placeholder.com/400x300.png?text=No+Image';
+                }
+                ?>
+                <div class="col-md-6 col-lg-4 dest-item">
+                    <div class="dest-card h-100 d-flex flex-column">
+                        <div class="card-img-wrap">
+                            <span
+                                class="badge bg-white text-success position-absolute top-0 start-0 m-3 shadow-sm px-3 py-2 rounded-pill fw-bold"
+                                style="z-index: 2;">
+                                <?php echo htmlspecialchars($data['nama_kategori']); ?>
+                            </span>
+                            <img src="<?php echo $foto_path; ?>" alt="<?php echo htmlspecialchars($data['nama_wisata']); ?>">
+                        </div>
+
+                        <div class="p-4 flex-grow-1 d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="fw-bold mb-0 text-dark dest-title">
+                                    <?php echo htmlspecialchars($data['nama_wisata']); ?></h5>
+                                <div class="text-warning small">
+                                    <i class="bi bi-star-fill"></i> 4.8
+                                </div>
                             </div>
-                            
-                            <div class="card-footer bg-white border-top-0 pb-3">
-                                <a href="detail_wisata.php?id=<?php echo $data['id_wisata']; ?>" 
-                                   class="btn btn-outline-primary w-100">
-                                    <i class="bi bi-eye-fill me-1"></i> Lihat Detail
-                                </a>
-                            </div>
+
+                            <p class="text-muted small mb-4 flex-grow-1" style="line-height: 1.6;">
+                                <?php
+                                $deskripsi_singkat = substr(strip_tags($data['deskripsi_lengkap']), 0, 90);
+                                echo htmlspecialchars($deskripsi_singkat) . '...';
+                                ?>
+                            </p>
+
+                            <a href="detail_wisata.php?id=<?php echo $data['id_wisata']; ?>"
+                                class="btn btn-outline-success w-100 rounded-pill fw-bold">
+                                Lihat Detail
+                            </a>
                         </div>
                     </div>
-            <?php
-                } // Akhir loop while
-            } else {
-                // Jika tidak ada data ditemukan
-                echo '
+                </div>
+                <?php
+            } // Akhir loop while
+        } else {
+            // Jika tidak ada data ditemukan
+            echo '
                 <div class="col-12">
                     <div class="alert alert-warning text-center">
                         <h4 class="alert-heading">Data Tidak Ditemukan</h4>
@@ -149,9 +202,11 @@ include 'includes/header.php';
                     </div>
                 </div>
                 ';
-            }
-            ?>
-        </div> </div> <?php
+        }
+        ?>
+    </div>
+</div>
+<?php
 // 4. INCLUDE FOOTER
 include 'includes/footer.php';
 ?>

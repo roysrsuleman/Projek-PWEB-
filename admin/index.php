@@ -31,14 +31,13 @@ $q_chart = mysqli_query($koneksi, "SELECT k.nama_kategori, COUNT(tw.id_wisata) A
                                   ORDER BY total DESC");
 $chart_labels = [];
 $chart_data = [];
-// Palet warna bawaan SB Admin 2
-$chart_colors = ['#4e73df', '#1cc88a', '#36b9cc', '#f6c23e', '#e74a3b', '#858796', '#5a5c69']; 
+// Palet warna Tourism (Green, Teal, Amber, Blue)
+$chart_colors = ['#059669', '#0891b2', '#d97706', '#2563eb', '#4b5563'];
 $color_index = 0;
 
 while ($row = mysqli_fetch_assoc($q_chart)) {
     $chart_labels[] = $row['nama_kategori'];
     $chart_data[] = $row['total'];
-    // Ambil warna dari palet, ulangi jika perlu
     $chart_bg_colors[] = $chart_colors[$color_index % count($chart_colors)];
     $color_index++;
 }
@@ -59,68 +58,72 @@ $q_feed = mysqli_query($koneksi, "SELECT u.*, tw.nama_wisata
 
 <div class="row">
 
+    <!-- Card: Total Wisata (Green) -->
     <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-primary shadow h-100 py-2">
+        <div class="card border-0 shadow h-100 py-2" style="border-left: 5px solid #059669 !important;">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #059669;">
                             Total Tempat Wisata</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo $total_wisata; ?></div>
                     </div>
                     <div class="col-auto">
-                        <i class="fas fa-map-marked-alt fa-2x text-gray-300"></i>
+                        <i class="fas fa-map-marked-alt fa-2x" style="color: #d1fae5;"></i>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Card: Total Kategori (Teal) -->
     <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-success shadow h-100 py-2">
+        <div class="card border-0 shadow h-100 py-2" style="border-left: 5px solid #0891b2 !important;">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #0891b2;">
                             Total Kategori</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo $total_kategori; ?></div>
                     </div>
                     <div class="col-auto">
-                        <i class="fas fa-tags fa-2x text-gray-300"></i>
+                        <i class="fas fa-tags fa-2x" style="color: #cffafe;"></i>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Card: Total Ulasan (Amber) -->
     <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-info shadow h-100 py-2">
+        <div class="card border-0 shadow h-100 py-2" style="border-left: 5px solid #d97706 !important;">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Total Ulasan
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #d97706;">Total Ulasan
                         </div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo $total_ulasan; ?></div>
                     </div>
                     <div class="col-auto">
-                        <i class="fas fa-comments fa-2x text-gray-300"></i>
+                        <i class="fas fa-comments fa-2x" style="color: #fef3c7;"></i>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
+    <!-- Card: Total Admin (Gray) -->
     <div class="col-xl-3 col-md-6 mb-4">
-        <div class="card border-left-warning shadow h-100 py-2">
+        <div class="card border-0 shadow h-100 py-2" style="border-left: 5px solid #4b5563 !important;">
             <div class="card-body">
                 <div class="row no-gutters align-items-center">
                     <div class="col mr-2">
-                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">
+                        <div class="text-xs font-weight-bold text-uppercase mb-1" style="color: #4b5563;">
                             Total Admin</div>
                         <div class="h5 mb-0 font-weight-bold text-gray-800"><?php echo $total_admin; ?></div>
                     </div>
                     <div class="col-auto">
-                        <i class="fas fa-user-shield fa-2x text-gray-300"></i>
+                        <i class="fas fa-user-shield fa-2x" style="color: #e5e7eb;"></i>
                     </div>
                 </div>
             </div>
@@ -130,9 +133,10 @@ $q_feed = mysqli_query($koneksi, "SELECT u.*, tw.nama_wisata
 <div class="row">
 
     <div class="col-xl-7 col-lg-7">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3 d-flex flex-row align-items-center justify-content-between">
-                <h6 class="m-0 font-weight-bold text-primary">Persebaran Wisata per Kategori</h6>
+        <div class="card shadow mb-4 border-0">
+            <div
+                class="card-header py-3 d-flex flex-row align-items-center justify-content-between bg-white border-bottom">
+                <h6 class="m-0 font-weight-bold" style="color: #059669;">Persebaran Wisata per Kategori</h6>
             </div>
             <div class="card-body">
                 <div class="chart-pie pt-4 pb-2">
@@ -143,28 +147,29 @@ $q_feed = mysqli_query($koneksi, "SELECT u.*, tw.nama_wisata
     </div>
 
     <div class="col-xl-5 col-lg-5">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Aktivitas Ulasan Terbaru</h6>
+        <div class="card shadow mb-4 border-0">
+            <div class="card-header py-3 bg-white border-bottom">
+                <h6 class="m-0 font-weight-bold" style="color: #059669;">Aktivitas Ulasan Terbaru</h6>
             </div>
             <div class="card-body">
                 <?php
                 if ($q_feed && mysqli_num_rows($q_feed) > 0) {
                     while ($data_feed = mysqli_fetch_assoc($q_feed)) {
-                ?>
+                        ?>
                         <div class="mb-3 border-bottom pb-2">
                             <div class="d-flex justify-content-between">
                                 <h6 class="font-weight-bold mb-0 text-dark">
-                                    <i class="fas fa-user fa-sm text-gray-500 mr-1"></i>
+                                    <i class="fas fa-user fa-sm mr-1 text-gray-400"></i>
                                     <?php echo htmlspecialchars($data_feed['nama_pengunjung']); ?>
                                 </h6>
-                                <span class="text-warning small">
+                                <span style="color: #d97706; font-size: 0.8rem;">
                                     <?php echo str_repeat('⭐', $data_feed['rating']); ?>
                                 </span>
                             </div>
                             <small class="text-muted">
-                                mengomentari 
-                                <strong class="text-primary"><?php echo htmlspecialchars($data_feed['nama_wisata']); ?></strong>
+                                mengomentari
+                                <strong
+                                    style="color: #0891b2;"><?php echo htmlspecialchars($data_feed['nama_wisata']); ?></strong>
                             </small>
                             <p class="mb-0 mt-1 fst-italic">
                                 "<?php echo htmlspecialchars(substr($data_feed['isi_ulasan'], 0, 70)); ?>..."
@@ -176,9 +181,9 @@ $q_feed = mysqli_query($koneksi, "SELECT u.*, tw.nama_wisata
                     echo '<div class="alert alert-secondary">Belum ada ulasan yang masuk.</div>';
                 }
                 ?>
-                
+
                 <div class="text-center mt-3">
-                    <a href="ulasan/tampil.php" class="btn btn-outline-primary btn-sm">
+                    <a href="ulasan/tampil.php" class="btn btn-sm text-white" style="background: #0891b2;">
                         <i class="fas fa-search-plus mr-1"></i> Lihat Semua Ulasan
                     </a>
                 </div>
@@ -188,22 +193,28 @@ $q_feed = mysqli_query($koneksi, "SELECT u.*, tw.nama_wisata
 </div>
 <div class="row">
     <div class="col-lg-12">
-        <div class="card shadow mb-4">
-            <div class="card-header py-3">
-                <h6 class="m-0 font-weight-bold text-primary">Selamat Datang & Aksi Cepat</h6>
+        <div class="card shadow mb-4 border-0 rounded-lg overflow-hidden">
+            <div class="card-header py-3 bg-white border-0 d-flex align-items-center">
+                <i class="fas fa-bolt mr-2" style="color: #059669;"></i>
+                <h6 class="m-0 font-weight-bold" style="color: #059669;">Aksi Cepat Admin</h6>
             </div>
-            <div class="card-body">
-                <p>Selamat datang, <strong><?php echo htmlspecialchars($_SESSION['admin_nama']); ?></strong>!</p>
-                <p class="mb-4">Gunakan tombol di bawah untuk tugas yang paling sering Anda lakukan.</p>
-                
-                <a href="wisata/tambah.php" class="btn btn-primary btn-icon-split mr-2">
-                    <span class="icon text-white-50"><i class="fas fa-plus"></i></span>
-                    <span class="text">Tambah Wisata Baru</span>
-                </a>
-                <a href="../index.php" target="_blank" class="btn btn-info btn-icon-split">
-                    <span class="icon text-white-50"><i class="fas fa-eye"></i></span>
-                    <span class="text">Lihat Website Publik</span>
-                </a>
+            <div class="card-body" style="background: linear-gradient(to right, #ffffff, #f0fdf4);">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h4 class="font-weight-bold text-gray-800 mb-2">Halo,
+                            <?php echo htmlspecialchars($_SESSION['nama_pengguna']); ?>! 👋</h4>
+                        <p class="text-secondary mb-4">Selamat datang kembali di panel admin. Kelola data wisata,
+                            kategori, dan ulasan dengan mudah dari sini.</p>
+
+                        <a href="wisata/tambah.php" class="btn text-white px-4 rounded-pill shadow-sm py-2"
+                            style="background: #059669;">
+                            <i class="fas fa-plus-circle mr-2"></i> Tambah Wisata Baru
+                        </a>
+                    </div>
+                    <div class="col-md-4 text-center d-none d-md-block">
+                        <i class="fas fa-map-marked-alt" style="font-size: 6rem; color: #d1fae5;"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -214,45 +225,42 @@ include 'includes/footer_admin.php';
 ?>
 
 <script>
-// Menunggu halaman (DOM) selesai dimuat
-document.addEventListener("DOMContentLoaded", function() {
-    
-    // ------------------------------------
-    // Grafik Donat (Pie Chart)
-    // ------------------------------------
-    var ctx = document.getElementById("myPieChart");
-    var myPieChart = new Chart(ctx, {
-        type: 'doughnut',
-        data: {
-            // Data label (Nama Kategori) dari PHP
-            labels: <?php echo json_encode($chart_labels); ?>,
-            datasets: [{
-                // Data angka (Jumlah Wisata) dari PHP
-                data: <?php echo json_encode($chart_data); ?>,
-                // Warna background dari PHP
-                backgroundColor: <?php echo json_encode($chart_bg_colors); ?>,
-                hoverBackgroundColor: <?php echo json_encode($chart_bg_colors); ?>, // Bisa dibuat lebih gelap jika mau
-                hoverBorderColor: "rgba(234, 236, 244, 1)",
-            }],
-        },
-        options: {
-            maintainAspectRatio: false,
-            tooltips: {
-                backgroundColor: "rgb(255,255,255)",
-                bodyFontColor: "#858796",
-                borderColor: '#dddfeb',
-                borderWidth: 1,
-                xPadding: 15,
-                yPadding: 15,
-                displayColors: false,
-                caretPadding: 10,
+    // Menunggu halaman (DOM) selesai dimuat
+    document.addEventListener("DOMContentLoaded", function () {
+
+        // ------------------------------------
+        // Grafik Donat (Pie Chart)
+        // ------------------------------------
+        var ctx = document.getElementById("myPieChart");
+        var myPieChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: <?php echo json_encode($chart_labels); ?>,
+                datasets: [{
+                    data: <?php echo json_encode($chart_data); ?>,
+                    backgroundColor: <?php echo json_encode($chart_bg_colors); ?>,
+                    hoverBackgroundColor: <?php echo json_encode($chart_bg_colors); ?>,
+                    hoverBorderColor: "rgba(234, 236, 244, 1)",
+                }],
             },
-            legend: {
-                display: true,
-                position: 'bottom' // Menampilkan legenda di bawah
+            options: {
+                maintainAspectRatio: false,
+                tooltips: {
+                    backgroundColor: "rgb(255,255,255)",
+                    bodyFontColor: "#858796",
+                    borderColor: '#dddfeb',
+                    borderWidth: 1,
+                    xPadding: 15,
+                    yPadding: 15,
+                    displayColors: false,
+                    caretPadding: 10,
+                },
+                legend: {
+                    display: true,
+                    position: 'bottom'
+                },
+                cutoutPercentage: 75,
             },
-            cutoutPercentage: 75, // Ukuran lubang tengah
-        },
+        });
     });
-});
 </script>
