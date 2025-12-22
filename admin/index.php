@@ -32,7 +32,7 @@ $q_chart = mysqli_query($koneksi, "SELECT k.nama_kategori, COUNT(tw.id_wisata) A
 $chart_labels = [];
 $chart_data = [];
 // Palet warna Tourism (Green, Teal, Amber, Blue)
-$chart_colors = ['#059669', '#0891b2', '#d97706', '#2563eb', '#4b5563'];
+$chart_colors = ['#00357fff','#059669', '#0891b2', '#d97706', '#2563eb', '#4b5563', '#d0e848ff', ];
 $color_index = 0;
 
 while ($row = mysqli_fetch_assoc($q_chart)) {
