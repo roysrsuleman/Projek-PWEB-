@@ -17,13 +17,6 @@ if (isset($_SESSION['role']) && $_SESSION['role'] == 'admin') {
 
 // 2. INCLUDE HEADER
 include 'includes/header.php';
-
-// 3. Ambil data wisata (3 data terbaru)
-$sql_wisata = "SELECT * FROM tempat_wisata 
-               WHERE foto_utama != ''
-               ORDER BY id_wisata DESC 
-               LIMIT 3";
-$query_wisata = mysqli_query($koneksi, $sql_wisata);
 ?>
 
 <!-- HERO SECTION -->
@@ -177,7 +170,7 @@ $query_wisata = mysqli_query($koneksi, $sql_wisata);
             // Update Limit to 4 to match design
             $sql_wisata = "SELECT * FROM tempat_wisata 
                            WHERE foto_utama != ''
-                           ORDER BY id_wisata DESC 
+                           ORDER BY is_top_destination DESC, id_wisata DESC 
                            LIMIT 4";
             $query_wisata = mysqli_query($koneksi, $sql_wisata);
 
@@ -234,9 +227,6 @@ $query_wisata = mysqli_query($koneksi, $sql_wisata);
         </div>
     </div>
 </section>
-
-<!-- CALL TO ACTION (Improved) -->
-
 
 <?php
 // 4. INCLUDE FOOTER

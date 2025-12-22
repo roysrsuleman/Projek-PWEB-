@@ -13,7 +13,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title><?php echo isset($page_title) ? $page_title : 'Dashboard Admin'; ?> - Pariwisata</title>
+    <title><?php echo isset($page_title) ? $page_title : 'Dashboard Admin'; ?> - HulonTrip</title>
 
     <link href="/WISATA/admin/assets_sbadmin/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
     <link
@@ -39,7 +39,7 @@
                 <div class="sidebar-brand-icon">
                     <i class="fas fa-globe-asia fa-2x"></i>
                 </div>
-                <div class="sidebar-brand-text mx-3">Pariwisata <br><small
+                <div class="sidebar-brand-text mx-3">HulonTrip <br><small
                         style="font-size: 0.7rem; letter-spacing: 2px;">PANEL</small></div>
             </a>
             <hr class="sidebar-divider my-0">

@@ -5,11 +5,8 @@
             <div class="col-lg-4 col-md-6">
                 <div class="d-flex align-items-center mb-3">
                     <!-- Icon Logo Placeholder -->
-                    <div class="bg-white p-2 rounded-circle me-2 d-flex justify-content-center align-items-center"
-                        style="width: 35px; height: 35px;">
-                        <i class="bi bi-geo-alt-fill text-success fs-6"></i>
-                    </div>
-                    <h5 class="fw-bold mb-0 text-white ls-1">PARIWISATA</h5>
+                    <i class="bi bi-geo-fill text-success fs-3 me-2"></i>
+                    <h5 class="fw-bold mb-0 text-white ls-1">HulonTrip</h5>
                 </div>
                 <p class="small text-white-50 mb-3" style="line-height: 1.6; font-size: 0.85rem;">
                     Temukan dan jelajahi keindahan alam nusantara yang belum pernah Anda bayangkan sebelumnya.
